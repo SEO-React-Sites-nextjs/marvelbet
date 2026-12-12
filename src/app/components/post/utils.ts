@@ -120,11 +120,20 @@ const extractFirstSentence = (
   text: string,
   { cutPoint = "." }: { cutPoint?: string } = {},
 ): string => {
-  const periodIndex = text.indexOf(cutPoint);
+  const plainText = text
+    .replace(/<[^>]*>/g, "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'");
+
+  const periodIndex = plainText.indexOf(cutPoint);
   if (periodIndex === -1) {
-    return text; // 如果沒有句點，返回整個文本
+    return plainText; // 如果沒有句點，返回整個文本
   }
-  return text.substring(0, periodIndex + 1);
+  return plainText.substring(0, periodIndex + 1);
 };
 
 export { buildMetaDataAndArticleSchema, extractFirstSentence };

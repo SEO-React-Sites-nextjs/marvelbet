@@ -32,6 +32,17 @@ const bgClassNameArr = [
   "home-page5-wrapper ",
 ];
 
+const renderText = (text: React.ReactNode) => {
+  if (
+    typeof text === "string" &&
+    /<[a-z][^>]*>/i.test(text)
+  ) {
+    return <span dangerouslySetInnerHTML={{ __html: text }} />;
+  }
+
+  return text;
+};
+
 export default function Post({ title, paragraph, schema }: PostProps) {
   return (
     <main>
@@ -40,7 +51,7 @@ export default function Post({ title, paragraph, schema }: PostProps) {
           <h1>{title.title}</h1>
           {title.coverImg && <Image {...title.coverImg} />}
           {title.descArr.map((desc, index) => (
-            <p key={index}>{desc}</p>
+            <p key={index}>{renderText(desc)}</p>
           ))}
         </div>
       </section>
@@ -63,7 +74,7 @@ export default function Post({ title, paragraph, schema }: PostProps) {
               <div className="container">
                 <h2>{title}</h2>
                 {formattedDescArr.map((desc, index_d) => (
-                  <p key={index_d}>{desc}</p>
+                  <p key={index_d}>{renderText(desc)}</p>
                 ))}
               </div>
             </section>

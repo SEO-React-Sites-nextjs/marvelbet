@@ -22,7 +22,7 @@ const article: Omit<PostProps, 'schema'> = {
   title: {
     title: `Mirzabet Adds Event Tie-Ins, Form Guides, and Exclusive Games`,
     descArr: [
-      `Mirzabet kicks off a major wave of updates for online casino fans and sports bettors on November 27, 2026. If you love following live matches or spinning reels after work, Mirzabet makes jumping into the action super simple. Both first-time players and regular bettors can find clear odds, quick menus, and plenty of ways to test their luck without feeling lost in cluttered screens.`,
+      `<a href="https://mirzabet.com/" target="_blank" rel="noopener noreferrer">Mirzabet</a> kicks off a major wave of updates for online casino fans and sports bettors on November 27, 2026. If you love following live matches or spinning reels after work, Mirzabet makes jumping into the action super simple. Both first-time players and regular bettors can find clear odds, quick menus, and plenty of ways to test their luck without feeling lost in cluttered screens.`,
     ],
     coverImg: {
       src: coverImg,
