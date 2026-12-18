@@ -1,38 +1,38 @@
-"use client";
+'use client';
 
-import { useEffect } from "react";
-import SocialIcons from "./SocialIcons";
+import { useEffect } from 'react';
+import SocialIcons from './SocialIcons';
 
 export default function Footer() {
   useEffect(() => {
-    const scriptId = "software-application-jsonld";
+    const scriptId = 'software-application-jsonld';
     const oldScript = document.getElementById(scriptId);
     if (oldScript) oldScript.remove();
 
     const jsonLd = {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: "Marvelbet Online Cricket Exchange",
-      operatingSystem: "Android, iOS",
-      applicationCategory: "GameApplication",
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Marvelbet Online Cricket Exchange',
+      operatingSystem: 'Android, iOS',
+      applicationCategory: 'GameApplication',
       aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        reviewCount: "40000",
+        '@type': 'AggregateRating',
+        ratingValue: '4.9',
+        reviewCount: '40000',
       },
       offers: [
         {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "BDT,PKR,INR",
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'BDT,PKR,INR',
         },
       ],
-      datePublished: "2025-12-25",
+      datePublished: '2025-12-25',
     };
 
-    const script = document.createElement("script");
+    const script = document.createElement('script');
     script.id = scriptId;
-    script.type = "application/ld+json";
+    script.type = 'application/ld+json';
     script.innerHTML = JSON.stringify(jsonLd);
 
     document.head.appendChild(script);
@@ -62,7 +62,6 @@ export default function Footer() {
               <a href="https://www.six6s6.com">SIX6S</a>
               <a href="https://www.citinow99.com/">CITINOW</a>
               <a href="https://www.jeetbuzz888-live.com/">JEETBUZZ</a>
-              <a href="https://www.borajogar999.com/">BORA JOGAR</a>
             </nav>
           </div>
           <div className="footer-item">
@@ -73,21 +72,13 @@ export default function Footer() {
           <div className="footer-item">
             <div className="link-title">Download APP</div>
             <a className="android-item" href="https://jeetbuzz999.com/">
-              <img
-                src="/common/android-icon.png"
-                alt="android"
-                className="android"
-              />
+              <img src="/common/android-icon.png" alt="android" className="android" />
               <div className="item-info">
                 Download for
                 <br />
                 <span>Android</span>
               </div>
-              <img
-                src="/common/down-icon.png"
-                alt="download"
-                className="down"
-              />
+              <img src="/common/down-icon.png" alt="download" className="down" />
             </a>
           </div>
         </div>
